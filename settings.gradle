@@ -1,0 +1,21 @@
+// P1 app skeleton — project settings.
+// Single module ":app". The app-s6 payment sources (same package
+// com.example.buypilot) merge into this module at on-device build
+// time; there is no second app and no duplicate class name:
+// MainActivity (this skeleton) vs PaymentHostActivity (S6 host).
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+rootProject.name = "buypilot"
+include(":app")

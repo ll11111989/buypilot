@@ -1,0 +1,12 @@
+// P1 app skeleton — top-level build file.
+// Versions below are the starting point for the first on-device
+// build; they are NOT verified in this environment (no Android
+// SDK here, see README). If the first build reports a version
+// mismatch, that build report — not a silent edit here — decides
+// the corrected version, and the correction goes in the build
+// package's summary for Kenneth.
+plugins {
+    id("com.android.application") version "8.5.2" apply false
+    id("org.jetbrains.kotlin.android") version "2.0.21" apply false
+    id("org.jetbrains.kotlin.plugin.compose") version "2.0.21" apply false
+}
