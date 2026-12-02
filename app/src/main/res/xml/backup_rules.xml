@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  資料組合儲存組件 — 備份排除規則（Water 提供規則部分，D-52 整合包）。
+  儲存位置約定：組合記錄全部存放喺 App 私有 filesDir 下嘅 profile_store/ 目錄。
+  Fire 清單接線部分：AndroidManifest 須引用本檔（見本模組 docs/keystore-integration.md 對照表），
+  兩包須對得上，唔好各自假設對方已做。
+  雲端備份同裝置轉移兩邊都要排除（D-31「唔出 App」）。
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="profile_store/" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="file" path="profile_store/" />
+    </device-transfer>
+</data-extraction-rules>
