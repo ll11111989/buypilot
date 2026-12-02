@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>E15 local fixture - payment form</title></head>
+<body>
+  <h1>Local payment form fixture (fake data only)</h1>
+  <form id="payment-form" autocomplete="on">
+    <label>Card number
+      <input id="f-cc-number" name="cc-number" autocomplete="cc-number" type="text" required>
+    </label>
+    <label>Expiry (MM/YY)
+      <input id="f-cc-exp" name="cc-exp" autocomplete="cc-exp" type="text" required>
+    </label>
+    <label>Security code
+      <input id="f-cc-csc" name="cc-csc" autocomplete="cc-csc" type="password" required>
+    </label>
+    <!-- D-16: cc-name is NOT a real-page required field (real page has 3
+         required fields only). Kept in the fixture as an optional
+         mechanism-only field; it is outside the pass criteria. -->
+    <label>Name on card (optional, mechanism-only)
+      <input id="f-cc-name" name="cc-name" autocomplete="cc-name" type="text" data-scope="optional-mechanism-only">
+    </label>
+  </form>
+</body>
+</html>
