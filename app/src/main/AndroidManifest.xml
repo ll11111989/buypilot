@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- P1 app skeleton — manifest.
+     MainActivity is the shell; PaymentHostActivity (S6, app-s6)
+     is declared in the merged module at on-device build time and
+     is not duplicated here. INTERNET is declared because the
+     future WebView steps need it; the P1 skeleton itself loads
+     no URL and performs no navigation. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Backup exclusion for stored combinations (D-45/D-52 wiring):
+         allowBackup=false already excludes ALL app backup, so the
+         stored combinations can never be backed up; the
+         dataExtractionRules reference below is wired as well so
+         that, if backup is ever re-enabled, profile_store/ stays
+         excluded by the storage module's backup_rules.xml
+         (cloud-backup + device-transfer). Both mechanisms agree;
+         exclusion never rests on the rules file alone. -->
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/backup_rules"
+        android:label="BuyPilot 驗證版"
+        android:supportsRtl="true"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".integration.ProfileManagementActivity"
+            android:exported="false" />
+        <activity
+            android:name=".payment.PaymentHostActivity"
+            android:exported="false" />
+    </application>
+
+</manifest>
